@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRICKroots HR</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#0D2E3E;--navy2:#15435A;--gold:#AB8748;--cream:#F8F7F3;--ink:#17262d;--muted:#6e7d83;--line:#e3e9eb;--white:#fff;--green:#2d8058;--red:#b94b4b}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f7;color:var(--ink);font-family:Inter,Arial,sans-serif}.hidden{display:none!important}
+.wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#f8f7f3 0%,#eef3f4 100%)}
+.login{width:min(430px,100%);background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:0 25px 70px #12323c14}.brand{text-align:center;margin-bottom:28px}.mark{margin:auto;width:58px;height:58px;border-radius:16px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;border:2px solid var(--gold)}.brand h1{font:700 27px Georgia;margin:12px 0 2px}.brand small{letter-spacing:3px;color:var(--gold);font-size:9px}.field{margin:14px 0}.field label{display:block;font-size:11px;font-weight:700;margin-bottom:6px;color:var(--muted)}input{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font-size:14px;outline:none}input:focus{border-color:var(--gold)}button{border:0;border-radius:11px;padding:13px 16px;font-weight:800;cursor:pointer}.primary{background:var(--navy);color:#fff}.gold{background:var(--gold);color:#fff}.light{background:#edf3f4;color:var(--navy)}.full{width:100%}.msg{padding:11px;border-radius:10px;font-size:12px;margin-top:12px}.err{background:#fdeeee;color:var(--red)}.ok{background:#eaf7ef;color:var(--green)}
+.app{min-height:100vh;display:flex}.side{width:235px;background:var(--navy);color:#fff;padding:20px;position:fixed;inset:0 auto 0 0}.logo{display:flex;gap:10px;align-items:center;padding-bottom:22px;border-bottom:1px solid #fff2}.logo .mark{width:39px;height:39px;font-size:13px;background:transparent}.brand2 b{font-size:15px}.brand2 small{display:block;color:#c7d3d6;font-size:8px;letter-spacing:2px}.nav{padding-top:18px}.nav button{width:100%;text-align:left;background:transparent;color:#cbd7da;margin:2px 0}.nav button.active,.nav button:hover{background:#ffffff12;color:#fff}.main{margin-left:235px;flex:1;padding:28px;max-width:1200px}.top{display:flex;justify-content:space-between;align-items:center}.top h1{font:700 30px Georgia;margin:0}.top p{margin:5px 0;color:var(--muted);font-size:12px}.user{display:flex;gap:10px;align-items:center}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#dfe9eb;color:var(--navy);font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px}.label{font-size:10px;color:var(--muted);letter-spacing:1px}.value{font-size:25px;font-weight:900;margin-top:8px}.attendance{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.camera{height:280px;background:#092936;border-radius:15px;overflow:hidden;display:grid;place-items:center;color:#b7c6ca;text-align:center}.camera video{width:100%;height:100%;object-fit:cover;display:none}.camtext{font-size:13px}.camicon{font-size:46px;margin-bottom:8px}.location{display:flex;align-items:center;gap:9px;padding:12px;background:#eef5f5;border-radius:11px;font-size:12px;margin:15px 0}.dot{width:9px;height:9px;border-radius:50%;background:#2d8058}.status{margin-top:13px;padding:12px;border-radius:10px;font-size:12px;background:#fff4dc;color:#7c5c1f}.status.ok{background:#eaf7ef;color:#286843}.status.err{background:#fdeeee;color:#9d3e3e}.log{margin-top:18px}.log table{width:100%;border-collapse:collapse;font-size:12px}.log th,.log td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}.log th{font-size:9px;color:var(--muted);letter-spacing:1px}.pill{padding:5px 8px;border-radius:20px;background:#eaf7ef;color:var(--green);font-size:10px;font-weight:800}.logout{background:transparent;color:#fff;border:1px solid #ffffff2b;margin-top:25px}
+@media(max-width:800px){.side{width:68px;padding:14px}.brand2,.nav b{display:none}.nav button{text-align:center}.main{margin-left:68px;padding:18px}.attendance{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}}@media(max-width:520px){.side{display:none}.main{margin:0;padding:15px}.cards{grid-template-columns:1fr}.top h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div id="loginView" class="wrap">
+  <div class="login">
+    <div class="brand"><div class="mark">BR</div><h1>BRICKroots HR</h1><small>HR & PAYROLL</small></div>
+    <div class="field"><label>EMAIL</label><input id="email" type="email" placeholder="Employee email"></div>
+    <div class="field"><label>PASSWORD</label><input id="password" type="password" placeholder="Password"></div>
+    <button class="primary full" onclick="login()">Sign in</button>
+    <div id="loginMsg"></div>
+  </div>
+</div>
+
+<div id="appView" class="app hidden">
+<aside class="side">
+  <div class="logo"><div class="mark">BR</div><div class="brand2"><b>BRICKroots</b><small>HR & PAYROLL</small></div></div>
+  <nav class="nav"><button class="active"><span>◷</span> <b>Attendance</b></button><button onclick="alert('Employees module is next.')"><span>♙</span> <b>Employees</b></button><button onclick="alert('Leave Management is next.')"><span>▣</span> <b>Leaves</b></button><button onclick="alert('Payroll module is next.')"><span>₹</span> <b>Payroll</b></button></nav>
+  <button class="logout full" onclick="logout()">Sign out</button>
+</aside>
+<main class="main">
+  <div class="top"><div><h1>Good morning, <span id="empName">Employee</span> 👋</h1><p>BRICKroots Realty · Attendance</p></div><div class="user"><span id="empCode">—</span><div class="avatar">BR</div></div></div>
+  <div class="cards"><div class="card"><div class="label">TODAY</div><div class="value" id="today">—</div></div><div class="card"><div class="label">CHECK-IN</div><div class="value" id="inTime">—</div></div><div class="card"><div class="label">CHECK-OUT</div><div class="value" id="outTime">—</div></div></div>
+
+  <section class="card" style="margin-top:18px"><h2 style="margin:0;font:700 21px Georgia">Today's Attendance</h2><p style="color:var(--muted);font-size:12px">Selfie + GPS verification is required by company policy.</p>
+  <div class="attendance">
+    <div>
+      <b>1 · Location verification</b>
+      <div class="location"><span class="dot" id="locDot"></span><span id="locText">Checking GPS permission…</span></div>
+      <button class="light full" onclick="getLocation()">↻ Re-check GPS</button>
+      <p style="font-size:10px;color:var(--muted)">The production app compares your location against the configured BRICKroots office radius.</p>
+    </div>
+    <div>
+      <b>2 · Attendance selfie</b>
+      <div class="camera"><video id="video" autoplay playsinline></video><div id="camPlaceholder"><div class="camicon">◎</div><div class="camtext">Camera preview</div></div></div>
+      <button id="camOpen" class="light full" style="margin-top:10px" onclick="openCamera()">Open camera</button>
+      <button id="capture" class="gold full hidden" style="margin-top:10px" onclick="captureSelfie()">Capture selfie</button>
+    </div>
+  </div>
+  <div id="actionStatus" class="status">Complete GPS and selfie verification.</div>
+  <button id="checkInBtn" class="primary full" style="margin-top:10px" disabled onclick="checkIn()">✓ Check In</button>
+  <button id="checkOutBtn" class="gold full hidden" style="margin-top:10px" onclick="checkOut()">✓ Check Out</button>
+  </section>
+
+  <section class="card log"><h2 style="margin:0;font:700 19px Georgia">Recent attendance</h2><table><thead><tr><th>DATE</th><th>CHECK-IN</th><th>CHECK-OUT</th><th>STATUS</th></tr></thead><tbody id="history"></tbody></table></section>
+</main></div>
+
+<script>
+const SUPABASE_URL="https://iovpydixrsgujpxilnqv.supabase.co";
+const SUPABASE_KEY="sb_publishable_vorns-4epMm_ZXbieO9itg_x9sglJIh";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let employee=null,coords=null,selfieBlob=null,stream=null,settings=null,currentRecord=null;
+
+const $=id=>document.getElementById(id);
+function today(){return new Date().toISOString().slice(0,10)}
+function time(d){return new Date(d).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+function msg(text,type=''){ $('loginMsg').innerHTML=text?`<div class="msg ${type}">${text}</div>`:'' }
+async function login(){
+ const email=$('email').value.trim(), password=$('password').value;
+ msg('Signing in…');
+ const {error}=await sb.auth.signInWithPassword({email,password});
+ if(error){msg(error.message,'err');return}
+ await boot();
+}
+async function boot(){
+ const {data:{user}}=await sb.auth.getUser(); if(!user)return;
+ const {data:e,error}=await sb.from('employees').select('*').eq('auth_user_id',user.id).single();
+ if(error||!e){await sb.auth.signOut();msg('Employee profile is not linked to this login. Contact HR.','err');return}
+ employee=e;
+ const {data:s}=await sb.from('attendance_settings').select('*').limit(1).single(); settings=s||{selfie_required:true,gps_required:true,geofence_radius_m:150};
+ $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');
+ $('empName').textContent=e.full_name;$('empCode').textContent=e.employee_code;$('today').textContent=new Date().toLocaleDateString(undefined,{day:'2-digit',month:'short',year:'numeric'});
+ await loadToday();await loadHistory();getLocation();
+}
+async function loadToday(){
+ const {data}=await sb.from('attendance_records').select('*').eq('employee_id',employee.id).eq('attendance_date',today()).maybeSingle();
+ currentRecord=data||null;
+ $('inTime').textContent=data?.check_in?time(data.check_in):'—';$('outTime').textContent=data?.check_out?time(data.check_out):'—';
+ if(data?.check_in&&!data?.check_out){$('checkInBtn').classList.add('hidden');$('checkOutBtn').classList.remove('hidden')}
+ if(data?.check_out){$('checkInBtn').classList.add('hidden');$('checkOutBtn').classList.add('hidden');setStatus('Attendance completed for today.','ok')}
+ updateButton();
+}
+async function loadHistory(){
+ const {data}=await sb.from('attendance_records').select('attendance_date,check_in,check_out,status').eq('employee_id',employee.id).order('attendance_date',{ascending:false}).limit(10);
+ $('history').innerHTML=(data||[]).map(x=>`<tr><td>${x.attendance_date}</td><td>${x.check_in?time(x.check_in):'—'}</td><td>${x.check_out?time(x.check_out):'—'}</td><td><span class="pill">${x.status}</span></td></tr>`).join('')||'<tr><td colspan="4">No attendance records yet.</td></tr>';
+}
+function getLocation(){
+ $('locText').textContent='Requesting GPS permission…';coords=null;updateButton();
+ if(!navigator.geolocation){$('locText').textContent='GPS not supported.';return}
+ navigator.geolocation.getCurrentPosition(p=>{coords={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy};$('locText').textContent=`Location received · accuracy ±${Math.round(p.coords.accuracy)}m`;updateButton()},e=>{$('locText').textContent='Location permission required.';updateButton()},{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+}
+async function openCamera(){
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('video').srcObject=stream;$('video').style.display='block';$('camPlaceholder').style.display='none';$('camOpen').classList.add('hidden');$('capture').classList.remove('hidden')}
+ catch(e){setStatus('Camera permission was not granted. Allow camera access and try again.','err')}
+}
+function captureSelfie(){
+ const v=$('video'),c=document.createElement('canvas');c.width=v.videoWidth||640;c.height=v.videoHeight||480;c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+ c.toBlob(b=>{selfieBlob=b;stream?.getTracks().forEach(t=>t.stop());$('video').style.display='none';$('camPlaceholder').style.display='block';$('camPlaceholder').innerHTML='<div class="camicon">✓</div><div class="camtext">Selfie captured</div>';$('capture').classList.add('hidden');$('camOpen').classList.remove('hidden');$('camOpen').textContent='Retake selfie';updateButton()},'image/jpeg',.88);
+}
+function haversine(a,b,c,d){const R=6371000,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p;const z=Math.sin(x/2)**2+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(z))}
+function inFence(){if(!coords||!settings?.office_latitude||!settings?.office_longitude)return false;return haversine(coords.lat,coords.lng,Number(settings.office_latitude),Number(settings.office_longitude))<=Number(settings.geofence_radius_m||150)}
+function updateButton(){
+ if(!employee||currentRecord?.check_out)return;
+ const gpsOK=!settings?.gps_required||inFence(),selfOK=!settings?.selfie_required||!!selfieBlob;
+ if(gpsOK&&selfOK){setStatus('Verification complete. You can check in.','ok');$('checkInBtn').disabled=false}
+ else{$('checkInBtn').disabled=true;setStatus(settings?.gps_required&&!coords?'GPS verification required.':settings?.gps_required&&!inFence()?'You are outside the allowed office radius.':settings?.selfie_required&&!selfieBlob?'Attendance selfie required.':'Complete verification.')}
+}
+function setStatus(t,type=''){$('actionStatus').className='status '+type;$('actionStatus').textContent=t}
+async function uploadSelfie(kind){
+ const path=`${employee.employee_code}/${today()}/${kind}-${crypto.randomUUID()}.jpg`;
+ const {error}=await sb.storage.from('attendance-selfies').upload(path,selfieBlob,{contentType:'image/jpeg',upsert:false});
+ if(error)throw error;return path;
+}
+async function checkIn(){
+ $('checkInBtn').disabled=true;setStatus('Saving attendance…');
+ try{
+  if(settings.gps_required&&!inFence())throw new Error('You are outside the allowed office radius.');
+  const selfiePath=settings.selfie_required?await uploadSelfie('check-in'):null;
+  const {error}=await sb.from('attendance_records').insert({employee_id:employee.id,attendance_date:today(),check_in:new Date().toISOString(),check_in_latitude:coords?.lat,check_in_longitude:coords?.lng,check_in_selfie_path:selfiePath,status:'Present'});
+  if(error)throw error;setStatus('✓ Check-in recorded successfully.','ok');await loadToday();await loadHistory();
+ }catch(e){setStatus(e.message||'Could not save attendance.','err');$('checkInBtn').disabled=false}
+}
+async function checkOut(){
+ $('checkOutBtn').disabled=true;setStatus('Saving check-out…');
+ try{
+  if(settings.gps_required&&!inFence())throw new Error('You are outside the allowed office radius.');
+  const path=settings.selfie_required?await uploadSelfie('check-out'):null;
+  const {error}=await sb.from('attendance_records').update({check_out:new Date().toISOString(),check_out_latitude:coords?.lat,check_out_longitude:coords?.lng,check_out_selfie_path:path}).eq('id',currentRecord.id).eq('employee_id',employee.id);
+  if(error)throw error;setStatus('✓ Check-out recorded successfully.','ok');await loadToday();await loadHistory();
+ }catch(e){setStatus(e.message||'Could not save check-out.','err');$('checkOutBtn').disabled=false}
+}
+async function logout(){stream?.getTracks().forEach(t=>t.stop());await sb.auth.signOut();location.reload()}
+sb.auth.onAuthStateChange((event)=>{if(event==='SIGNED_IN'){}});
+</script></body></html>
